@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-08-24T16:46:05.808Z",
+  "isDemo": false,
+  "source": "Adzuna API (IN)",
+  "totalPostings": 432,
+  "roles": 9,
+  "skillsTracked": 64,
+  "locations": 6,
+  "dateRange": {
+    "start": "2019-05-17",
+    "end": "2026-08-23"
+  },
+  "note": "Real Indian tech postings from the Adzuna API, cleaned and skill-extracted by SkillScope. Salaries are annual figures converted to a monthly value (monthly compensation, not a stipend)."
+}

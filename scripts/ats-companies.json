@@ -1,0 +1,11 @@
+{
+  "_comment": "Public ATS job boards to aggregate. Greenhouse token = the board slug in boards.greenhouse.io/<token>. Lever handle = the slug in jobs.lever.co/<handle>. These endpoints are public JSON intended for embedding. The companies below are Indian tech firms whose boards responded at setup time; boards change, so re-probe or edit as needed. Add your own tokens freely.",
+  "greenhouse": [
+    "postman",
+    "phonepe",
+    "groww"
+  ],
+  "lever": [
+    "cred"
+  ]
+}

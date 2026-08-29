@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * SkillScope design tokens.
+ * Light palette on :root; dark palette under .dark (next-themes
+ * toggles the `class` on <html>). Analytical, minimal, high-contrast.
+ */
+:root {
+  /* Clean, neutral, whiteish surfaces — no colour tint. */
+  --background: 220 20% 98.5%;
+  --foreground: 222 22% 12%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 22% 12%;
+
+  /* Restrained indigo accent, used sparingly. */
+  --primary: 233 46% 52%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 220 16% 95%;
+  --secondary-foreground: 222 20% 22%;
+
+  --muted: 220 16% 95.5%;
+  --muted-foreground: 220 9% 44%;
+
+  --accent: 233 46% 52%;
+  --accent-foreground: 0 0% 100%;
+
+  --success: 158 58% 37%;
+  --success-foreground: 0 0% 100%;
+
+  --warning: 30 84% 42%;
+  --warning-foreground: 0 0% 100%;
+
+  --destructive: 0 65% 48%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 220 14% 90%;
+  --input: 220 14% 85%;
+  --ring: 233 46% 52%;
+
+  --radius: 0.625rem;
+}
+
+.dark {
+  /* Neutral near-black, minimal blue cast. */
+  --background: 222 16% 8%;
+  --foreground: 210 16% 96%;
+
+  --card: 222 15% 11%;
+  --card-foreground: 210 16% 96%;
+
+  --primary: 233 62% 68%;
+  --primary-foreground: 222 30% 10%;
+
+  --secondary: 220 12% 17%;
+  --secondary-foreground: 210 16% 92%;
+
+  --muted: 220 12% 16%;
+  --muted-foreground: 220 10% 64%;
+
+  --accent: 233 62% 68%;
+  --accent-foreground: 222 30% 10%;
+
+  --success: 158 52% 48%;
+  --success-foreground: 222 30% 10%;
+
+  --warning: 34 88% 58%;
+  --warning-foreground: 222 30% 10%;
+
+  --destructive: 0 62% 58%;
+  --destructive-foreground: 210 16% 96%;
+
+  --border: 220 12% 20%;
+  --input: 220 12% 24%;
+  --ring: 233 62% 68%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Engineered, precise headings — tight tracking, no flourish. */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+/* Numeric alignment for data tables / stats. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle scrollbar for horizontal chart/table scroll areas. */
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+/* Focus ring used by interactive elements. */
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
+}
+
+/* Recharts: inherit theme colors for axis/legend text. */
+.recharts-cartesian-axis-tick-value,
+.recharts-legend-item-text,
+.recharts-label {
+  fill: hsl(var(--muted-foreground));
+}
+.recharts-default-tooltip {
+  border-radius: var(--radius) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--card-foreground)) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
