@@ -44,7 +44,7 @@ Students choose technologies based on YouTube trends, college curriculum and ran
 - 🧮 **Real analysis** — demand, role-specific demand, co-occurrence, trends, salary (median/quartiles), location — computed from the data at render time.
 - 🌗 **Light & dark mode**, responsive down to mobile, accessible (semantic HTML, keyboard nav, visible focus, no colour-only information).
 - ⚡ **Static-first** — no runtime database or Python server; deploys to Vercel as prerendered pages + one API route.
-- ✅ **Tested** — 63 unit/integration tests, a data-quality validator, strict TypeScript, ESLint.
+- ✅ **Tested** — 78 unit/integration tests, a data-quality validator, strict TypeScript, ESLint.
 
 ## Architecture
 
@@ -146,7 +146,7 @@ clustering).
 npm test
 ```
 
-63 tests cover cleaning/normalization, skill extraction, role classification, statistics, demand & co-occurrence analysis, trend detection, the match score & gap prioritization, AI-advantage analysis & readiness, the salary model, and dataset integrity (every skill canonical, roles/locations valid, salary ranges ordered). See [`tests/`](tests).
+78 tests cover the /api/match request validation and route, cleaning/normalization, skill extraction, role classification, statistics, demand & co-occurrence analysis, trend detection, the match score & gap prioritization, AI-advantage analysis & readiness, the salary model, and dataset integrity (every skill canonical, roles/locations valid, salary ranges ordered). See [`tests/`](tests).
 
 ## Methodology & transparency
 

@@ -3,8 +3,7 @@ import { POSTINGS } from "@/lib/data/dataset";
 import { computeMatch } from "@/lib/matching/match";
 import { computeAIReadiness } from "@/lib/matching/ai-readiness";
 import { predictSalary } from "@/lib/ml/salary-model";
-import { getRoleBySlug } from "@/lib/skills/roles";
-import { LOCATIONS } from "@/lib/data/locations";
+import { MAX_BODY_BYTES, parseMatchRequest } from "@/lib/api/match-request";
 
 /**
  * POST /api/match
@@ -14,35 +13,28 @@ import { LOCATIONS } from "@/lib/data/locations";
  * the client; only the compact result does.
  */
 export async function POST(request: Request) {
+  // Read as text first so an oversized body is rejected before JSON parsing.
+  const declared = Number(request.headers.get("content-length") ?? 0);
+  if (declared > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "Request body too large." }, { status: 413 });
+  }
+  const text = await request.text();
+  if (text.length > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "Request body too large." }, { status: 413 });
+  }
+
   let body: unknown;
   try {
-    body = await request.json();
+    body = JSON.parse(text);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const { roleSlug, skills, location } = (body ?? {}) as {
-    roleSlug?: unknown;
-    skills?: unknown;
-    location?: unknown;
-  };
-
-  if (typeof roleSlug !== "string" || !getRoleBySlug(roleSlug)) {
-    return NextResponse.json({ error: "Unknown or missing roleSlug." }, { status: 400 });
+  const parsed = parseMatchRequest(body);
+  if (!parsed.ok) {
+    return NextResponse.json({ error: parsed.error }, { status: 400 });
   }
-  if (!Array.isArray(skills) || !skills.every((s) => typeof s === "string")) {
-    return NextResponse.json({ error: "skills must be an array of strings." }, { status: 400 });
-  }
-  if (skills.length > 100) {
-    return NextResponse.json({ error: "Too many skills." }, { status: 400 });
-  }
-  let loc: string | undefined;
-  if (typeof location === "string" && location.length) {
-    if (!LOCATIONS.includes(location)) {
-      return NextResponse.json({ error: "Unknown location." }, { status: 400 });
-    }
-    loc = location;
-  }
+  const { roleSlug, skills, location: loc } = parsed.value;
 
   const result = computeMatch(POSTINGS, { roleSlug, skills, location: loc });
   if (!result) {

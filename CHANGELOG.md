@@ -5,6 +5,14 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Security
+
+- `POST /api/match` now rejects bodies over 16 KB (413) and skill strings over
+  80 characters; request validation moved to `lib/api/match-request.ts` with
+  unit tests and route-level tests.
+- Added `Permissions-Policy` and `Strict-Transport-Security` headers; CI runs
+  with a read-only `GITHUB_TOKEN`.
+
 ### Added
 
 - **AI Advantage** — a data-driven layer built on the thesis *"AI is the
